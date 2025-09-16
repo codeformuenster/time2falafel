@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warteschlangen-Tracker</title>
+    <link rel="stylesheet" href="{{ request.url_for('static', path='/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Time 2 Falafel</h1>
+        
+        <div class="stats">
+            <div class="stat-item">
+                <h3>Aktuelle Hungrige</h3>
+                <span id="queue-length">0</span>
+            </div>
+            <div class="stat-item">
+                <h3>Durchschnittliche Wartezeit</h3>
+                <span id="mean-wait-time">0</span> Sekunden
+            </div>
+            <div class="stat-item">
+                <h3>Insgesamt abgeschlossen</h3>
+                <span id="total-completed">0</span>
+            </div>
+        </div>
+
+        <div class="user-form">
+            <h2>Warteschlange beitreten</h2>
+            <label for="user-name">Name (optional):</label>
+            <input type="text" id="user-name" placeholder="Ihr Name (optional)">
+            <label for="people-ahead">Hungrige vor dir:</label>
+            <input type="number" id="people-ahead" placeholder="Personen vor Ihnen" min="0" value="0">
+            <button id="join-btn">Warteschlange beitreten</button>
+            <button id="leave-btn" style="display: none;">Warteschlange verlassen</button>
+        </div>
+
+        <div class="current-queue">
+            <h2>Aktuelle Warteschlange</h2>
+            <div id="queue-list"></div>
+        </div>
+
+        <div class="wait-history">
+            <h2>Kürzlich abgeschlossene Wartezeiten</h2>
+            <div id="history-list"></div>
+        </div>
+
+        <div class="wait-graph">
+            <h2>Wartezeiten-Diagramm</h2>
+            <div id="graph-container">
+                <div id="graph-bars"></div>
+                <div id="graph-labels"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ request.url_for('static', path='/script.js') }}"></script>
+</body>
+</html>
